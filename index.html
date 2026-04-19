@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>Daily Organizer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-blobs" aria-hidden="true">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+
+    <main class="shell" id="appRoot">
+      <section class="screen screen--welcome" id="welcomeScreen" aria-label="Welcome screen">
+        <div class="card card--welcome">
+          <h1 class="h1">
+            <span id="welcomeTitle">Welcome</span>
+            <span class="h1__name">
+              <span id="welcomeName">friend</span>
+              <span class="h1__tail">to Daily Organizer</span>
+            </span>
+          </h1>
+
+          <div class="row">
+            <label class="field">
+              <span class="field__label">Your name</span>
+              <div class="field__control">
+                <input
+                  class="field__input"
+                  id="nameInput"
+                  type="text"
+                  inputmode="text"
+                  autocomplete="nickname"
+                  placeholder="e.g. Zumra"
+                  maxlength="24"
+                />
+                <button class="input-clear" id="clearNameBtn" type="button" aria-label="Clear name" title="Clear" hidden>
+                  ×
+                </button>
+              </div>
+            </label>
+          </div>
+
+          <div class="alert" id="nameWarning" hidden></div>
+
+          <div class="actions">
+            <button class="btn btn--primary" id="startBtn" type="button">
+              Start
+            </button>
+          </div>
+
+          <p class="hint">
+            Tip: Your data stays on this device (local storage).
+          </p>
+
+          <div class="registered-profiles" id="registeredProfiles" hidden aria-label="Names saved on this device"></div>
+        </div>
+      </section>
+
+      <section class="screen screen--app" id="mainScreen" aria-label="Main screen" hidden>
+        <header class="topbar">
+          <div class="topbar__left">
+            <button class="btn btn--ghost" id="logoutBtn" type="button" title="Log out">
+              Log out
+            </button>
+            <div class="pill" id="helloPill">Hello</div>
+            <div class="title">
+              <div class="title__h">To Do</div>
+              <div class="title__sub">Double-click a part to open its tasks; add work from the panel or the calendar.</div>
+            </div>
+          </div>
+          <div class="topbar__right">
+            <button class="btn btn--ghost btn--danger" id="deleteUserBtn" type="button" title="Remove this profile from this device">
+              Delete this user
+            </button>
+          </div>
+        </header>
+
+        <div class="layout" id="mainLayout">
+          <div class="layout-slot layout-slot--parts" data-panel="parts">
+            <div class="layout-slot__body">
+              <section class="panel panel--sections" id="partsPanelZone" aria-label="Sections">
+                <div class="panel__head">
+                  <div class="panel__title">Parts</div>
+                  <button class="iconbtn" id="addSectionBtn" type="button" title="Add a part" aria-label="Add a part">
+                    <span aria-hidden="true">+</span>
+                  </button>
+                </div>
+                <p class="parts-hint">Double-click a part to open its task panel beside the calendar.</p>
+                <div class="grid" id="sectionsGrid"></div>
+              </section>
+            </div>
+          </div>
+
+          <div class="layout-slot layout-slot--calendar" data-panel="calendar">
+            <div class="layout-slot__body">
+              <section class="panel panel--calendar" aria-label="Calendar">
+                <div class="panel__head">
+                  <div class="panel__title">Calendar</div>
+                  <div class="calnav">
+                    <button class="iconbtn iconbtn--sm" id="prevMonthBtn" type="button" aria-label="Previous month">
+                      ‹
+                    </button>
+                    <div class="calnav__label" id="monthLabel">Month</div>
+                    <button class="iconbtn iconbtn--sm" id="nextMonthBtn" type="button" aria-label="Next month">
+                      ›
+                    </button>
+                  </div>
+                </div>
+
+                <div class="calendar" id="calendar"></div>
+                <div class="calhint" id="calendarHint">
+                  Tap a day for details. Day color comes from your longest timed task that day (same length → first added). No tasks = plain cell. Set each task’s color when adding or editing.
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="floating-parts-dock" id="floatingPartsDock" aria-label="Detached part panels"></div>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+      <div class="modal" id="modal" hidden>
+        <div class="modal__backdrop" id="modalBackdrop"></div>
+        <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <div class="modal__head">
+            <div class="modal__title" id="modalTitle">Title</div>
+            <button class="iconbtn" id="closeModalBtn" type="button" aria-label="Close">×</button>
+          </div>
+          <div class="modal__body" id="modalBody"></div>
+          <div class="modal__foot" id="modalFoot"></div>
+        </div>
+      </div>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
